@@ -23,13 +23,9 @@
 
   <header class="nav" id="nav">
     <div class="nav-inner glass">
-      <a href="#inicio" class="logo">
-        <span class="logo-i">i</span>Play
-        <small>smartphones</small>
-      </a>
+      <a href="#inicio" class="logo"><img src="assets/logo.png" alt="iPlay Smartphones"></a>
       <nav class="nav-links" id="navLinks">
         <a href="#iphones">iPhone</a>
-        <a href="#comparar">Comparar</a>
         <a href="#ios">iOS 27</a>
         <a href="#acessorios">Acessórios</a>
         <a href="#manutencao">Manutenção</a>
@@ -44,7 +40,7 @@
   <section class="hero" id="inicio">
     <div class="slides">
       <div class="slide active" data-theme="dark">
-        <video class="hero-video" muted loop autoplay playsinline preload="auto" poster="assets/hero-poster.jpg" src="assets/hero.mp4"></video>
+        <video class="hero-video" muted loop autoplay playsinline preload="auto" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" data-src-m="assets/hero-m.mp4"></video>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow">Novo na iPlay</p>
@@ -52,12 +48,12 @@
           <p class="hero-sub">Chip A20 Pro. Câmera com abertura variável. A maior bateria da história do iPhone.</p>
           <div class="hero-ctas">
             <a href="#iphones" class="btn btn-primary">Ver preços</a>
-            <a href="#comparar" class="btn-link">Comparar modelos <span>&rsaquo;</span></a>
+            <a href="#duo" class="btn-link">Conhecer o iPhone Duo <span>&rsaquo;</span></a>
           </div>
         </div>
       </div>
       <div class="slide" data-theme="light">
-        <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/iphone17-poster.jpg" src="assets/iphone17.mp4"></video>
+        <video class="hero-video" muted loop playsinline preload="none" poster="assets/iphone17-poster.jpg" data-src="assets/iphone17.mp4" data-src-m="assets/iphone17-m.mp4"></video>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow">A partir de R$ 5.799,99 à vista</p>
@@ -107,88 +103,54 @@
         <h2>Os iPhones da vez.</h2>
         <p>Novos, lacrados e com preço à vista que cabe no plano.</p>
       </div>
-      <div class="filters" id="filters">
-        <button class="chip active" data-filter="todos">Todos</button>
-        <button class="chip" data-filter="18">Linha 18</button>
-        <button class="chip" data-filter="17">Linha 17</button>
-      </div>
       <div class="products" id="products"></div>
     </div>
   </section>
 
   <section class="duo" id="duo">
     <div class="container">
-      <div class="duo-head reveal">
+      <div class="duo-head">
         <p class="eyebrow">Em destaque</p>
         <h2>iPhone Duo.</h2>
         <p>O primeiro iPhone dobrável. Veja a apresentação.</p>
       </div>
-      <div class="duo-player reveal" id="duoPlayer">
-        <video id="duoVideo" playsinline muted loop autoplay preload="metadata" poster="assets/iphone-duo-poster.jpg" src="assets/iphone-duo.mp4"></video>
+      <div class="duo-player" id="duoPlayer">
+        <video id="duoVideo" playsinline muted loop preload="none" poster="assets/iphone-duo-poster.jpg" data-src="assets/iphone-duo.mp4" data-src-m="assets/iphone-duo-m.mp4"></video>
       </div>
-      <div class="duo-cta reveal">
+      <div class="duo-cta">
         <a href="#" class="btn btn-primary" data-wa="Olá! Quero saber a disponibilidade e o preço do iPhone Duo.">Quero o meu</a>
         <span>Consulte disponibilidade e preço pelo WhatsApp.</span>
       </div>
     </div>
   </section>
 
-  <section class="cmp" id="comparar">
-    <div class="container">
-      <div class="cmp-head">
-        <h2>Compare os modelos.</h2>
-        <label class="switch"><input type="checkbox" id="onlyDiff" autocomplete="off"><span></span>Só diferenças</label>
-      </div>
-      <div class="cmp-box">
-        <div class="cmp-top">
-          <div class="cmp-col">
-            <img id="imgA" alt="">
-            <div class="cmp-sel">
-              <select id="selA" aria-label="Primeiro iPhone" autocomplete="off"></select>
-              <p id="priceA"></p>
-            </div>
-          </div>
-          <div class="cmp-col">
-            <img id="imgB" alt="">
-            <div class="cmp-sel">
-              <select id="selB" aria-label="Segundo iPhone" autocomplete="off"></select>
-              <p id="priceB"></p>
-            </div>
-          </div>
-        </div>
-        <div class="cmp-rows" id="compareTable"></div>
-      </div>
-      <p class="compare-note">Especificações de referência da Apple. Confirme a configuração com a loja.</p>
-    </div>
-  </section>
-
   <section class="ios" id="ios">
     <div class="ios-intro">
-      <h2 class="reveal">iOS 27.</h2>
-      <p class="reveal">Nova Siri AI. Uma assistente ainda mais capaz e inteligente, feita para ajudar de verdade no dia a dia.</p>
-      <div class="ios-hero-phone reveal"><img src="assets/ios-siri.jpg" alt="Nova Siri na Dynamic Island do iPhone"></div>
+      <h2>iOS 27.</h2>
+      <p>Nova Siri AI. Uma assistente ainda mais capaz e inteligente, feita para ajudar de verdade no dia a dia.</p>
+      <div class="ios-hero-phone"><img src="assets/ios-siri.jpg" alt="Nova Siri na Dynamic Island do iPhone"></div>
     </div>
 
     <div class="ios-row">
-      <div class="ios-text reveal">
+      <div class="ios-text">
         <h3>Digite ou fale de forma natural com a Siri para encontrar o que precisa e fazer muito mais.</h3>
       </div>
-      <div class="ios-phone fade reveal"><img src="assets/ios-siri-texto.jpg" alt="Pedido digitado para a Siri"></div>
+      <div class="ios-phone fade"><img src="assets/ios-siri-texto.jpg" alt="Pedido digitado para a Siri"></div>
     </div>
 
     <div class="ios-row reverse">
-      <div class="ios-text reveal">
+      <div class="ios-text">
         <h3>Modo Siri no app Câmera. Faça buscas a partir do que aparece no visor.</h3>
       </div>
-      <div class="ios-phone reveal"><img src="assets/ios-siri-camera.jpg" alt="Siri respondendo sobre o que a câmera vê"></div>
+      <div class="ios-phone"><img src="assets/ios-siri-camera.jpg" alt="Siri respondendo sobre o que a câmera vê"></div>
     </div>
 
     <div class="ios-row reverse ios-light">
-      <div class="ios-text reveal">
+      <div class="ios-text">
         <h3>Novos recursos de segurança ajudam os pais a proteger os filhos no iPhone.</h3>
         <p>Com o Pedir para Navegar, a criança só abre sites novos depois que o responsável aprova.</p>
       </div>
-      <div class="ios-phone fade reveal"><img src="assets/ios-pais.jpg" alt="Pedido de acesso a site aguardando aprovação dos pais"></div>
+      <div class="ios-phone fade"><img src="assets/ios-pais.jpg" alt="Pedido de acesso a site aguardando aprovação dos pais"></div>
     </div>
 
     <div class="ios-perf">
@@ -203,8 +165,8 @@
           <span>AirDrop</span>
         </div>
       </div>
-      <p class="perf-text reveal">Melhorias nas áreas principais deixam o iPhone ainda mais rápido e agradável de usar.</p>
-      <div class="compat reveal">
+      <p class="perf-text">Melhorias nas áreas principais deixam o iPhone ainda mais rápido e agradável de usar.</p>
+      <div class="compat">
         <p>Chega do iPhone 11 em diante. A Siri AI pede iPhone 15 Pro ou mais novo.</p>
         <a href="#iphones" class="btn-link">Ver iPhones <span>&rsaquo;</span></a>
       </div>
@@ -242,7 +204,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <a href="#inicio" class="logo"><span class="logo-i">i</span>Play <small>smartphones</small></a>
+          <a href="#inicio" class="logo"><img src="assets/logo.png" alt="iPlay Smartphones"></a>
           <p class="muted">iPhones, acessórios e manutenção em Natal/RN.</p>
         </div>
         <div class="footer-cols">

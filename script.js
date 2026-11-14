@@ -140,9 +140,9 @@ const ACCESSORIES = [
 
 const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-function renderProducts(filter = "todos") {
+function renderProducts() {
   const grid = document.getElementById("products");
-  const list = MODELS.filter((m) => !m.hideInCatalog && (filter === "todos" || m.line === filter));
+  const list = MODELS.filter((m) => !m.hideInCatalog);
   grid.innerHTML = list.map((m) => `
     <article class="card">
       <div class="card-img"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
@@ -170,6 +170,9 @@ function renderAccessories() {
   `).join("");
 }
 
+renderProducts();
+renderAccessories();
+
 const wheelTrack = document.getElementById("wheelTrack");
 const wheelItems = wheelTrack.children;
 let wheelIndex = 2;
@@ -187,64 +190,6 @@ setInterval(() => {
   moveWheel();
 }, 2200);
 window.addEventListener("resize", moveWheel);
-
-const selA = document.getElementById("selA");
-const selB = document.getElementById("selB");
-
-function fillSelects() {
-  const opts = MODELS.map((m) => `<option value="${m.id}">${m.name}</option>`).join("");
-  selA.innerHTML = opts;
-  selB.innerHTML = opts;
-  selA.value = "18pm";
-  selB.value = "17pm";
-}
-
-function renderCompare() {
-  const a = MODELS.find((m) => m.id === selA.value);
-  const b = MODELS.find((m) => m.id === selB.value);
-
-  document.getElementById("imgA").src = a.img;
-  document.getElementById("imgA").alt = a.name;
-  document.getElementById("imgB").src = b.img;
-  document.getElementById("imgB").alt = b.name;
-  document.getElementById("priceA").textContent = a.price ? `${brl(a.price)} à vista` : "Consulte o preço";
-  document.getElementById("priceB").textContent = b.price ? `${brl(b.price)} à vista` : "Consulte o preço";
-
-  document.getElementById("compareTable").innerHTML = Object.keys(SPEC_LABELS).map((key) => {
-    const va = a.specs[key][0];
-    const vb = b.specs[key][0];
-    return `<div class="r${va !== vb ? " diff" : ""}"><em>${SPEC_LABELS[key]}</em><b>${va}</b><b>${vb}</b></div>`;
-  }).join("");
-}
-
-const onlyDiff = document.getElementById("onlyDiff");
-onlyDiff.checked = false;
-onlyDiff.addEventListener("change", () => {
-  document.getElementById("compareTable").classList.toggle("only", onlyDiff.checked);
-});
-
-let revealObserver;
-function observeReveal() {
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          revealObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-  }
-  document.querySelectorAll(".reveal:not(.in)").forEach((el) => revealObserver.observe(el));
-}
-
-document.getElementById("filters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".chip");
-  if (!btn) return;
-  document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-  btn.classList.add("active");
-  renderProducts(btn.dataset.filter);
-});
 
 const sheet = document.getElementById("sheet");
 const sheetBody = document.getElementById("sheetBody");
@@ -265,7 +210,6 @@ function openDetails(id) {
       <p class="color-name" id="colorName">${m.colorNames[0]}</p>
       <div class="sheet-actions">
         <a class="btn btn-primary" id="sheetBuy" target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
-        <button class="btn-link" id="sheetCompare">Comparar com outro <span>&rsaquo;</span></button>
       </div>
       <p class="sheet-label">Especificações</p>
       <ul class="sheet-specs">${Object.keys(SPEC_LABELS).map((k) => `<li><span>${SPEC_LABELS[k]}</span><strong>${m.specs[k][0]}</strong></li>`).join("")}</ul>
@@ -286,14 +230,6 @@ function openDetails(id) {
       document.getElementById("colorName").textContent = m.colorNames[btn.dataset.i];
       setBuy(btn.dataset.i);
     });
-  });
-
-  document.getElementById("sheetCompare").addEventListener("click", () => {
-    selA.value = m.id;
-    if (selB.value === selA.value) selB.value = MODELS.find((x) => x.id !== m.id).id;
-    renderCompare();
-    closeDetails();
-    document.getElementById("comparar").scrollIntoView({ behavior: "smooth" });
   });
 
   sheet.classList.add("open");
@@ -317,6 +253,18 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetails(); });
 
+const isMobile = window.matchMedia("(max-width: 860px)").matches;
+
+function loadVideo(video) {
+  if (!video.getAttribute("src")) video.src = isMobile ? video.dataset.srcM : video.dataset.src;
+}
+
+function playVideo(video) {
+  loadVideo(video);
+  const p = video.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
 const hero = document.getElementById("inicio");
 const slides = [...hero.querySelectorAll(".slide")];
 const tabs = [...hero.querySelectorAll(".tab")];
@@ -331,7 +279,7 @@ function goTo(i) {
   slides[current].classList.add("active");
   tabs[current].classList.add("active");
   video.currentTime = 0;
-  video.play().catch(() => {});
+  playVideo(video);
 }
 
 slides.forEach((slide, i) => {
@@ -343,15 +291,17 @@ slides.forEach((slide, i) => {
 
 tabs.forEach((tab, i) => tab.addEventListener("click", () => { if (i !== current) goTo(i); }));
 
-slides[0].querySelector("video").play().catch(() => {});
-
 const duoVideo = document.getElementById("duoVideo");
-duoVideo.play().catch(() => {});
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) playVideo(duoVideo);
+    else duoVideo.pause();
+  }, { rootMargin: "200px 0px" }).observe(duoVideo);
+} else {
+  playVideo(duoVideo);
+}
 
-
-
-selA.addEventListener("change", renderCompare);
-selB.addEventListener("change", renderCompare);
+playVideo(slides[0].querySelector("video"));
 
 document.querySelectorAll("[data-wa]").forEach((el) => {
   el.href = waLink(el.dataset.wa);
@@ -363,13 +313,4 @@ const nav = document.getElementById("nav");
 document.getElementById("navToggle").addEventListener("click", () => nav.classList.toggle("open"));
 document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
 
-document.querySelectorAll(".section-head, .manut, .acc-list li, .perk")
-  .forEach((el) => el.classList.add("reveal"));
-
 document.getElementById("year").textContent = new Date().getFullYear();
-
-renderProducts();
-renderAccessories();
-fillSelects();
-renderCompare();
-observeReveal();
