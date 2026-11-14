@@ -320,20 +320,17 @@ const hero = document.getElementById("inicio");
 const slides = [...hero.querySelectorAll(".slide")];
 const tabs = [...hero.querySelectorAll(".tab")];
 let current = 0;
-let heroPaused = false;
-let heroVisible = true;
 
 function goTo(i) {
   slides[current].querySelector("video").pause();
   slides[current].classList.remove("active");
   tabs[current].classList.remove("active");
-  tabs[current].querySelector("b").style.width = "0";
   current = i;
   const video = slides[current].querySelector("video");
   slides[current].classList.add("active");
   tabs[current].classList.add("active");
   video.currentTime = 0;
-  if (!heroPaused && heroVisible) video.play().catch(() => {});
+  video.play().catch(() => {});
 }
 
 slides.forEach((slide, i) => {
@@ -341,56 +338,16 @@ slides.forEach((slide, i) => {
   video.addEventListener("timeupdate", () => {
     if (i === current && video.duration) tabs[i].querySelector("b").style.width = `${(video.currentTime / video.duration) * 100}%`;
   });
-  video.addEventListener("ended", () => { if (i === current) goTo((current + 1) % slides.length); });
 });
 
 tabs.forEach((tab, i) => tab.addEventListener("click", () => { if (i !== current) goTo(i); }));
 
-document.getElementById("heroPause").addEventListener("click", () => {
-  heroPaused = !heroPaused;
-  hero.classList.toggle("paused", heroPaused);
-  const video = slides[current].querySelector("video");
-  heroPaused ? video.pause() : video.play().catch(() => {});
-});
+slides[0].querySelector("video").play().catch(() => {});
 
-new IntersectionObserver(([entry]) => {
-  heroVisible = entry.isIntersecting;
-  const video = slides[current].querySelector("video");
-  if (heroVisible && !heroPaused) video.play().catch(() => {});
-  else video.pause();
-}, { threshold: 0.2 }).observe(hero);
-
-const duoPlayer = document.getElementById("duoPlayer");
 const duoVideo = document.getElementById("duoVideo");
-let duoUserPaused = false;
+duoVideo.play().catch(() => {});
 
-function syncDuo() {
-  duoPlayer.classList.toggle("paused", duoVideo.paused);
-}
 
-duoVideo.addEventListener("play", syncDuo);
-duoVideo.addEventListener("pause", syncDuo);
-duoVideo.addEventListener("timeupdate", () => {
-  if (duoVideo.duration) document.querySelector("#duoBar b").style.width = `${(duoVideo.currentTime / duoVideo.duration) * 100}%`;
-});
-duoVideo.addEventListener("ended", () => { duoVideo.currentTime = 0; duoVideo.play(); });
-
-document.getElementById("duoToggle").addEventListener("click", () => {
-  duoUserPaused = !duoVideo.paused;
-  duoVideo.paused ? duoVideo.play() : duoVideo.pause();
-});
-document.getElementById("duoBar").addEventListener("click", (e) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  if (duoVideo.duration) duoVideo.currentTime = ((e.clientX - r.left) / r.width) * duoVideo.duration;
-});
-
-new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting && !duoUserPaused) duoVideo.play().catch(() => {});
-  else if (!entry.isIntersecting) duoVideo.pause();
-}, { threshold: 0.5 }).observe(duoPlayer);
-
-syncDuo();
-goTo(0);
 
 selA.addEventListener("change", renderCompare);
 selB.addEventListener("change", renderCompare);

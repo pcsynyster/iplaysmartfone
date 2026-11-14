@@ -44,7 +44,7 @@
   <section class="hero" id="inicio">
     <div class="slides">
       <div class="slide active" data-theme="dark">
-        <video class="hero-video" muted playsinline preload="auto" poster="assets/hero-poster.jpg" src="assets/hero.mp4"></video>
+        <video class="hero-video" muted loop autoplay playsinline preload="auto" poster="assets/hero-poster.jpg" src="assets/hero.mp4"></video>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow">Novo na iPlay</p>
@@ -57,7 +57,7 @@
         </div>
       </div>
       <div class="slide" data-theme="light">
-        <video class="hero-video" muted playsinline preload="metadata" poster="assets/iphone17-poster.jpg" src="assets/iphone17.mp4"></video>
+        <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/iphone17-poster.jpg" src="assets/iphone17.mp4"></video>
         <div class="hero-shade"></div>
         <div class="hero-content">
           <p class="eyebrow">A partir de R$ 5.799,99 à vista</p>
@@ -69,28 +69,10 @@
           </div>
         </div>
       </div>
-      <div class="slide" data-theme="light">
-        <video class="hero-video" muted playsinline preload="metadata" poster="assets/duo-hero-poster.jpg" src="assets/duo-hero.mp4"></video>
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow">O primeiro iPhone dobrável</p>
-          <h1>iPhone Duo</h1>
-          <p class="hero-sub">Abre e vira uma tela grande. Fecha e cabe no bolso. Consulte a disponibilidade.</p>
-          <div class="hero-ctas">
-            <a href="#duo" class="btn btn-primary">Conhecer</a>
-            <a href="#" class="btn-link" data-wa="Olá! Quero saber a disponibilidade do iPhone Duo.">Consultar <span>&rsaquo;</span></a>
-          </div>
-        </div>
-      </div>
     </div>
     <div class="hero-tabs glass" id="heroTabs">
       <button class="tab active"><span>iPhone 18 Pro</span><i><b></b></i></button>
       <button class="tab"><span>iPhone 17</span><i><b></b></i></button>
-      <button class="tab"><span>iPhone Duo</span><i><b></b></i></button>
-      <button class="hero-pause" id="heroPause" aria-label="Pausar vídeo">
-        <svg class="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
-        <svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
-      </button>
     </div>
   </section>
 
@@ -142,14 +124,7 @@
         <p>O primeiro iPhone dobrável. Veja a apresentação.</p>
       </div>
       <div class="duo-player reveal" id="duoPlayer">
-        <video id="duoVideo" playsinline muted preload="metadata" poster="assets/iphone-duo-poster.jpg" src="assets/iphone-duo.mp4"></video>
-        <div class="duo-controls glass">
-          <button id="duoToggle" aria-label="Pausar">
-            <svg class="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
-            <svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
-          </button>
-          <div class="duo-bar" id="duoBar"><b></b></div>
-        </div>
+        <video id="duoVideo" playsinline muted loop autoplay preload="metadata" poster="assets/iphone-duo-poster.jpg" src="assets/iphone-duo.mp4"></video>
       </div>
       <div class="duo-cta reveal">
         <a href="#" class="btn btn-primary" data-wa="Olá! Quero saber a disponibilidade e o preço do iPhone Duo.">Quero o meu</a>
