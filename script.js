@@ -144,7 +144,7 @@ function renderProducts(filter = "todos") {
   const grid = document.getElementById("products");
   const list = MODELS.filter((m) => !m.hideInCatalog && (filter === "todos" || m.line === filter));
   grid.innerHTML = list.map((m) => `
-    <article class="card reveal">
+    <article class="card">
       <div class="card-img"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
       <div class="card-body">
         ${m.tag ? `<span class="card-tag">${m.tag}</span>` : ""}
@@ -159,7 +159,6 @@ function renderProducts(filter = "todos") {
       </div>
     </article>
   `).join("");
-  observeReveal();
 }
 
 function renderAccessories() {
@@ -218,8 +217,10 @@ function renderCompare() {
   }).join("");
 }
 
-document.getElementById("onlyDiff").addEventListener("change", (e) => {
-  document.getElementById("compareTable").classList.toggle("only", e.target.checked);
+const onlyDiff = document.getElementById("onlyDiff");
+onlyDiff.checked = false;
+onlyDiff.addEventListener("change", () => {
+  document.getElementById("compareTable").classList.toggle("only", onlyDiff.checked);
 });
 
 let revealObserver;
